@@ -1,3 +1,5 @@
+import { normalizeApiError } from './api-error';
+
 export type QueryCachePolicy = Readonly<{
   staleTime: number;
   gcTime: number;
@@ -5,6 +7,31 @@ export type QueryCachePolicy = Readonly<{
 
 const SECOND_IN_MS = 1_000;
 const MINUTE_IN_MS = 60 * SECOND_IN_MS;
+const MAX_QUERY_RETRIES = 2;
+const MAX_RETRY_DELAY_IN_MS = 30 * SECOND_IN_MS;
+const RETRYABLE_HTTP_STATUSES = new Set([500, 502, 503, 504]);
+
+export function shouldRetryQuery(failureCount: number, error: unknown) {
+  if (failureCount >= MAX_QUERY_RETRIES) {
+    return false;
+  }
+
+  const apiError = normalizeApiError(error);
+
+  if (apiError.kind === 'network' || apiError.kind === 'timeout') {
+    return true;
+  }
+
+  return (
+    apiError.kind === 'http' &&
+    apiError.status !== undefined &&
+    RETRYABLE_HTTP_STATUSES.has(apiError.status)
+  );
+}
+
+export function getQueryRetryDelay(attemptIndex: number) {
+  return Math.min(SECOND_IN_MS * 2 ** attemptIndex, MAX_RETRY_DELAY_IN_MS);
+}
 
 export const defaultQueryCachePolicy = {
   staleTime: 1 * MINUTE_IN_MS,
