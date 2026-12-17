@@ -29,6 +29,12 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --layout-sidebar-width: 15rem;
+    --layout-sidebar-collapsed-width: 4.5rem;
+    --layout-header-height: 4rem;
+    --layout-player-height: 5.5rem;
+    --layout-mini-player-height: 4rem;
+    --layout-mobile-navigation-height: 4rem;
   }
 
   html {

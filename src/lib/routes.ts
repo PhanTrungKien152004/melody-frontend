@@ -10,3 +10,7 @@ export const routePaths = {
   login: '/login',
   register: '/register',
 } as const;
+
+export const routeBuilders = {
+  playlistDetail: (id: string) => `/playlists/${encodeURIComponent(id)}`,
+} as const;
