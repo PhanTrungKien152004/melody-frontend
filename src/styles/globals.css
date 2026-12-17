@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-primary: #8b5cf6;
@@ -18,7 +18,7 @@
   --color-danger: #ef4444;
   --color-info: #3b82f6;
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
