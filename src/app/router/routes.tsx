@@ -1,6 +1,8 @@
+import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router';
 
 import NotFoundPage from '@/components/shared/NotFoundPage';
+import PageLoader from '@/components/shared/PageLoader';
 import RouteErrorPage from '@/components/shared/RouteErrorPage';
 import AuthLayout from '@/layouts/AuthLayout';
 import MainLayout from '@/layouts/MainLayout';
@@ -19,7 +21,27 @@ import {
   SearchPage,
 } from './lazyPages';
 
+const UiPreviewPage = import.meta.env.DEV
+  ? lazy(() => import('@/features/ui-preview/pages/UiPreviewPage'))
+  : null;
+
+const developmentRoutes: RouteObject[] =
+  import.meta.env.DEV && UiPreviewPage
+    ? [
+        {
+          path: '/__ui-preview',
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <UiPreviewPage />
+            </Suspense>
+          ),
+          errorElement: <RouteErrorPage />,
+        },
+      ]
+    : [];
+
 export const appRoutes: RouteObject[] = [
+  ...developmentRoutes,
   {
     path: routePaths.home,
     element: <MainLayout />,

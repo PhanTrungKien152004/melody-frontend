@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Neon city and moonlit radio</title>
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#17103f"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="desk"><stop stop-color="#312e81"/><stop offset="1" stop-color="#111827"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/><circle cx="375" cy="92" r="56" fill="#ede9fe"/><circle cx="397" cy="76" r="55" fill="#24134f"/>
+  <g fill="#7c3aed" opacity=".6"><path d="M0 258h48V154h34v104h51V112h54v146h48V174h45v84h49V128h61v130h46V190h76v130H0z"/></g><g fill="#f0abfc"><rect x="19" y="202" width="8" height="8"/><rect x="155" y="145" width="8" height="8"/><rect x="250" y="207" width="8" height="8"/><rect x="351" y="165" width="8" height="8"/></g>
+  <path fill="url(#desk)" d="M0 320h512v192H0z"/><g transform="translate(105 300)"><rect width="302" height="145" rx="18" fill="#18152b" stroke="#a78bfa" stroke-width="5"/><rect x="24" y="27" width="154" height="84" rx="7" fill="#831843"/><circle cx="235" cy="69" r="35" fill="#27233a" stroke="#f472b6" stroke-width="5"/><circle cx="235" cy="69" r="8" fill="#fbbf24"/><path d="M45 53h112M45 72h92M45 91h121" stroke="#fbbf24" stroke-width="7"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Tropical sunset over calm water</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#35106e"/><stop offset=".46" stop-color="#db2777"/><stop offset="1" stop-color="#fb923c"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#5b21b6"/><stop offset="1" stop-color="#0b0b2c"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h512v310H0z"/><circle cx="256" cy="205" r="102" fill="#fbbf24"/><path fill="#fb7185" d="M154 205h204a102 102 0 0 1-204 0Z"/><path fill="url(#water)" d="M0 310h512v202H0z"/>
+  <g stroke="#f9a8d4" opacity=".55"><path d="M72 345h368M108 376h296M45 410h422M128 451h256"/></g>
+  <g fill="#111133"><path d="m77 321 20-141 7 143z"/><path d="M101 190c-30-17-44-8-52 2 24-3 38 7 51 18-4-26-18-38-32-42 16 16 20 28 33 41 13-25 30-34 49-33-18 8-32 21-48 39 22-14 42-17 57-8-20 3-37 12-58 21z"/><path d="m408 330 10-106 8 108z"/><path d="M422 230c-24-14-37-7-44 1 20-2 31 6 42 15-3-22-14-31-25-35 13 13 16 23 26 34 11-20 25-27 40-26-14 6-26 17-38 31 18-11 34-14 46-7-17 3-30 10-47 18z"/></g>
+</svg>

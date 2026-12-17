@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Warm lo-fi desk by a rainy window</title>
+  <defs><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#831843"/></linearGradient><linearGradient id="window" x2="0" y2="1"><stop stop-color="#14143c"/><stop offset="1" stop-color="#7e22ce"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#wall)"/><rect x="64" y="48" width="270" height="260" rx="9" fill="url(#window)" stroke="#c4b5fd" stroke-width="7"/><path d="M199 50v258M66 178h266" stroke="#8b5cf6" stroke-width="7"/><circle cx="254" cy="108" r="40" fill="#f5d0fe"/><g stroke="#93c5fd" stroke-linecap="round" opacity=".65"><path d="m100 76-8 28m72-1-8 30m94 36-9 35m51 23-8 27m-143 5-7 27"/></g>
+  <path fill="#21172e" d="M0 359h512v153H0z"/><path d="M274 360 405 214l37 18-94 128z" fill="#27233a"/><path d="m401 216 45 16-25 54-64-24z" fill="#f9a8d4"/><rect x="86" y="338" width="196" height="113" rx="12" fill="#3b1d55"/><rect x="108" y="359" width="151" height="69" rx="6" fill="#17103f"/><circle cx="185" cy="393" r="27" fill="#fb7185"/><path d="M340 368h78l-13 83h-52z" fill="#fef3c7"/><path d="M415 385c39-1 39 44-7 42" fill="none" stroke="#fef3c7" stroke-width="12"/>
+</svg>

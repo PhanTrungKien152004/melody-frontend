@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Abstract purple ocean waves</title>
+  <defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#111827"/><stop offset=".5" stop-color="#312e81"/><stop offset="1" stop-color="#0f172a"/></linearGradient><linearGradient id="sun"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#sea)"/><circle cx="375" cy="134" r="77" fill="url(#sun)"/><path d="M0 257c84-54 137-58 217-2 75 52 159 48 295-23v280H0z" fill="#4c1d95"/><path d="M0 318c91-62 178-68 271-2 69 49 148 46 241-5v201H0z" fill="#6d28d9"/><path d="M0 384c93-48 184-43 274 16 72 47 151 42 238-16v128H0z" fill="#1e1b4b"/><g fill="none" stroke="#c4b5fd" stroke-width="9" opacity=".65"><path d="M-20 285c97-70 176-68 261-8 72 50 165 48 291-22"/><path d="M-28 356c113-64 207-58 291 5 68 51 156 50 277-5"/></g>
+</svg>
