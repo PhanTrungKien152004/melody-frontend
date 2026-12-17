@@ -1,7 +1,7 @@
 export type SortDirection = 'asc' | 'desc';
 
 export interface PaginationFilters {
-  readonly page?: number;
+  readonly cursor?: string;
   readonly limit?: number;
 }
 
