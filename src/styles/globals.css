@@ -1,15 +1,87 @@
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-primary-light: #a78bfa;
+
+  --color-background: #0b0b12;
+  --color-surface: #1c1a29;
+  --color-surface-elevated: #27233a;
+  --color-border: #383347;
+
+  --color-foreground: #f8fafc;
+  --color-muted: #a1a1aa;
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-}
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+  html {
+    min-width: 20rem;
+    background-color: var(--color-background);
+  }
+
+  body {
+    min-width: 20rem;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-color: var(--color-border) var(--color-background);
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid var(--color-background);
+    border-radius: var(--radius-xl);
+    background: var(--color-border);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-surface-elevated);
+  }
 }
