@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 
 import PageLoader from '@/components/shared/PageLoader';
-import { mockSongs } from '@/features/music/data/mockMusic';
 import { mockPlaylists } from '@/features/playlists/data/mockPlaylists';
 import { useProfileStore } from '@/features/profile/store/profileStore';
 
@@ -39,7 +38,7 @@ function MainLayout() {
         </div>
       </div>
 
-      <PlayerPlaceholder song={mockSongs[0]} />
+      <PlayerPlaceholder />
       <MobileBottomNavigation />
     </div>
   );

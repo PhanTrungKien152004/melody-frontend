@@ -2,6 +2,8 @@ import SectionHeader from '@/components/shared/SectionHeader';
 import AlbumCard from '@/features/music/components/AlbumCard';
 import ArtistCard from '@/features/music/components/ArtistCard';
 import TrackRow from '@/features/music/components/TrackRow';
+import SongActionsMenu from '@/features/player/components/SongActionsMenu';
+import { usePlayerStore } from '@/features/player/store/playerStore';
 import { routeBuilders } from '@/lib/routes';
 import { cn } from '@/utils/cn';
 
@@ -15,12 +17,30 @@ interface SearchResultsViewProps {
 }
 
 function SongsSection({ songs }: Pick<SearchResults, 'songs'>) {
+  const currentSong = usePlayerStore((state) => state.currentSong);
+  const isPlaying = usePlayerStore((state) => state.isPlaying);
+  const playSong = usePlayerStore((state) => state.playSong);
+  const togglePlay = usePlayerStore((state) => state.togglePlay);
+
+  function handlePlay(song: (typeof songs)[number]) {
+    if (song.id === currentSong.id) togglePlay();
+    else playSong(song);
+  }
+
   return (
     <section className="min-w-0" aria-labelledby="songs-results-heading">
       <SectionHeader title="Songs" titleId="songs-results-heading" />
       <div className="mt-4 rounded-xl border border-border bg-surface/45 p-1 sm:p-2">
         {songs.map((song, index) => (
-          <TrackRow index={index + 1} key={song.id} song={song} />
+          <TrackRow
+            index={index + 1}
+            isCurrent={song.id === currentSong.id}
+            isPlaying={song.id === currentSong.id && isPlaying}
+            key={song.id}
+            onPlay={handlePlay}
+            song={song}
+            trailingActions={<SongActionsMenu song={song} />}
+          />
         ))}
       </div>
     </section>

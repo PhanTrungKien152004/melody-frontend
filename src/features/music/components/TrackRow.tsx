@@ -1,4 +1,5 @@
 import { Heart, MoreHorizontal, Pause, Play, Volume2 } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import IconButton from '@/components/ui/IconButton';
 import MediaArtwork from '@/components/ui/MediaArtwork';
@@ -17,6 +18,7 @@ export interface TrackRowProps {
   readonly onPlay?: (song: SongSummary) => void;
   readonly onFavorite?: (song: SongSummary) => void;
   readonly onMore?: (song: SongSummary) => void;
+  readonly trailingActions?: ReactNode;
   readonly className?: string;
 }
 
@@ -31,6 +33,7 @@ function TrackRow({
   onPlay,
   showAlbum = true,
   song,
+  trailingActions,
 }: TrackRowProps) {
   return (
     <div
@@ -105,6 +108,7 @@ function TrackRow({
         <span className="w-11 text-right text-xs text-muted tabular-nums sm:text-sm">
           {formatDuration(song.durationSeconds)}
         </span>
+        {trailingActions}
         {onMore ? (
           <IconButton
             className="hidden size-9 bg-transparent sm:inline-flex"
