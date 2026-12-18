@@ -1,4 +1,5 @@
 import { Play } from 'lucide-react';
+import { Link } from 'react-router';
 
 import IconButton from '@/components/ui/IconButton';
 import MediaArtwork from '@/components/ui/MediaArtwork';
@@ -8,12 +9,31 @@ import type { PlaylistSummary } from '../types/playlist.types';
 
 export interface PlaylistCardProps {
   readonly playlist: PlaylistSummary;
+  readonly to?: string;
   readonly onPlay?: (playlist: PlaylistSummary) => void;
   readonly onNavigate?: (playlist: PlaylistSummary) => void;
   readonly className?: string;
 }
 
-function PlaylistCard({ className, onNavigate, onPlay, playlist }: PlaylistCardProps) {
+function PlaylistCard({ className, onNavigate, onPlay, playlist, to }: PlaylistCardProps) {
+  if (to && !onPlay) {
+    return (
+      <article className={cn('group min-w-0 rounded-xl bg-surface p-2.5', className)}>
+        <Link className="block rounded-lg" to={to}>
+          <MediaArtwork
+            alt={`${playlist.title} playlist artwork`}
+            className="aspect-square w-full rounded-lg transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+            src={playlist.artworkUrl}
+          />
+          <h3 className="mt-3 truncate font-semibold text-foreground transition-colors group-hover:text-primary-light">
+            {playlist.title}
+          </h3>
+          <p className="mt-1 truncate text-sm text-muted">{playlist.description}</p>
+        </Link>
+      </article>
+    );
+  }
+
   return (
     <article className={cn('group min-w-0 rounded-xl bg-surface p-2.5', className)}>
       <div className="relative aspect-square overflow-hidden rounded-lg">

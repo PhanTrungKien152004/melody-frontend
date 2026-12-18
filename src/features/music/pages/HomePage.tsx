@@ -1,22 +1,26 @@
-function HomePage() {
-  return (
-    <section className="mx-auto max-w-5xl" aria-labelledby="home-heading">
-      <p className="text-sm font-semibold tracking-widest text-primary-light uppercase">Melody</p>
-      <h1 id="home-heading" className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-        Home
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-        Discover music from a routing foundation built for scalable features and persistent layouts.
-      </p>
+import { useNavigate } from 'react-router';
 
-      <div className="mt-8 rounded-xl border border-border bg-surface p-6">
-        <h2 className="text-xl font-semibold text-foreground">Application shell ready</h2>
-        <p className="mt-2 leading-7 text-muted">
-          Navigate through the placeholders to verify nested routes, lazy loading, and shared
-          layouts.
-        </p>
-      </div>
-    </section>
+import { mockSongs } from '@/features/music/data/mockMusic';
+import { mockPlaylists } from '@/features/playlists/data/mockPlaylists';
+import { mockUserProfile } from '@/features/profile/data/mockProfile';
+import { routePaths } from '@/lib/routes';
+
+import FeaturedPlaylists from '../components/home/FeaturedPlaylists';
+import FeaturedTracks from '../components/home/FeaturedTracks';
+import HeroBanner from '../components/home/HeroBanner';
+
+function HomePage() {
+  const navigate = useNavigate();
+  const greetingName = mockUserProfile.displayName.split(' ')[0] || 'friend';
+  const featuredPlaylists = mockPlaylists.slice(0, 6);
+  const featuredTracks = mockSongs.slice(0, 6);
+
+  return (
+    <div className="mx-auto grid w-full max-w-[96rem] gap-9 pb-2 lg:gap-11">
+      <HeroBanner displayName={greetingName} onExplore={() => navigate(routePaths.search)} />
+      <FeaturedPlaylists playlists={featuredPlaylists} />
+      <FeaturedTracks songs={featuredTracks} />
+    </div>
   );
 }
 

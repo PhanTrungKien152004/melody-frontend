@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title description">
+  <title id="title">Listener enjoying music in purple light</title>
+  <desc id="description">An original editorial-style illustration of a person wearing headphones.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17102b"/>
+      <stop offset="0.48" stop-color="#42236f"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="light" cx="74%" cy="34%" r="56%">
+      <stop stop-color="#f0abfc" stop-opacity="0.76"/>
+      <stop offset="0.46" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#0b0b12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f2c7ba"/>
+      <stop offset="1" stop-color="#a9687b"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#392250"/>
+      <stop offset="1" stop-color="#171126"/>
+    </linearGradient>
+    <linearGradient id="headphones" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#background)"/>
+  <rect width="1200" height="480" fill="url(#light)"/>
+  <g opacity="0.2" filter="url(#blur)" fill="#e9d5ff">
+    <rect x="574" y="-30" width="52" height="560" rx="26" transform="rotate(12 574 -30)"/>
+    <rect x="716" y="-20" width="34" height="540" rx="17" transform="rotate(12 716 -20)"/>
+    <rect x="1034" y="-60" width="60" height="580" rx="30" transform="rotate(12 1034 -60)"/>
+  </g>
+  <g opacity="0.34" fill="#f5d0fe">
+    <circle cx="1010" cy="76" r="3"/>
+    <circle cx="1108" cy="148" r="5"/>
+    <circle cx="914" cy="56" r="4"/>
+    <circle cx="675" cy="110" r="3"/>
+  </g>
+
+  <g transform="translate(665 18)">
+    <path d="M122 441c9-111 59-185 151-213 84-26 175 7 222 95 18 34 27 74 31 118Z" fill="url(#hoodie)"/>
+    <path d="M214 255c-16 42-22 70-15 102 28 21 69 28 104 16 22-28 30-66 20-111Z" fill="url(#skin)"/>
+    <path d="M196 264c-53-45-65-131-24-190 40-58 130-74 189-30 58 43 69 129 28 189-30 44-77 67-125 60-25-4-48-13-68-29Z" fill="#26152f"/>
+    <path d="M219 232c-29-27-37-75-18-111 19-37 62-59 103-51 40 8 72 42 77 83 5 43-20 86-60 104-35 16-75 6-102-25Z" fill="url(#skin)"/>
+    <path d="M178 129c20-72 95-112 165-84 45 18 76 62 79 111-41-4-79-25-105-57-29 30-77 49-139 30Z" fill="#1a1122"/>
+    <path d="M191 119c-22 20-34 51-34 85 0 43 20 82 54 106-28-2-57-15-77-39-45-53-34-133 23-174 37-26 88-30 128-11-35-2-68 9-94 33Z" fill="#120c19"/>
+    <path d="M231 177c16 8 31 8 46 0M320 174c15 6 28 5 42-2" fill="none" stroke="#563047" stroke-width="7" stroke-linecap="round"/>
+    <path d="M284 219c20 11 40 10 61-4" fill="none" stroke="#8b405e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M302 178c0 16-2 29-7 40 8 5 17 6 26 2" fill="none" stroke="#9a5b6f" stroke-width="5" stroke-linecap="round"/>
+
+    <path d="M174 180c0-83 55-150 124-150 72 0 130 69 130 154" fill="none" stroke="#d8b4fe" stroke-width="20" stroke-linecap="round"/>
+    <path d="M174 180c0-83 55-150 124-150" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+    <rect x="145" y="157" width="65" height="103" rx="31" fill="url(#headphones)"/>
+    <rect x="157" y="171" width="38" height="75" rx="19" fill="#4c1d95"/>
+    <rect x="395" y="157" width="65" height="103" rx="31" fill="url(#headphones)"/>
+    <rect x="410" y="171" width="35" height="75" rx="18" fill="#4c1d95"/>
+    <path d="M440 238c-10 37-32 62-66 74" fill="none" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="366" cy="316" r="10" fill="#c4b5fd"/>
+
+    <path d="M175 367c42 34 89 48 139 43 53-5 96-26 132-66 39 20 66 53 81 97H121c9-31 27-56 54-74Z" fill="#2d1c40"/>
+    <path d="M196 354c31 33 70 48 116 44 45-4 81-22 109-55" fill="none" stroke="#5b3677" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <path d="M0 400c172-34 328-21 486 28 126 39 252 41 386 16 121-23 230-20 328 10v26H0Z" fill="#0b0b12" opacity="0.28"/>
+</svg>
