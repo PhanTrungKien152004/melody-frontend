@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 import { cn } from '@/utils/cn';
 
@@ -15,15 +15,10 @@ const sizeClasses = {
   lg: 'size-12',
 } as const;
 
-function IconButton({
-  className,
-  icon,
-  isActive,
-  label,
-  size = 'md',
-  type = 'button',
-  ...props
-}: IconButtonProps) {
+const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { className, icon, isActive, label, size = 'md', type = 'button', ...props },
+  ref,
+) {
   return (
     <button
       aria-label={label}
@@ -36,12 +31,13 @@ function IconButton({
         sizeClasses[size],
         className,
       )}
+      ref={ref}
       type={type}
       {...props}
     >
       {icon}
     </button>
   );
-}
+});
 
 export default IconButton;

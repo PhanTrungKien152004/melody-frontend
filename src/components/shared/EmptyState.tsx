@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ElementType, ReactNode } from 'react';
 
 import { cn } from '@/utils/cn';
 
@@ -8,9 +8,19 @@ export interface EmptyStateProps {
   readonly description: string;
   readonly action?: ReactNode;
   readonly className?: string;
+  readonly headingLevel?: 1 | 2 | 3;
 }
 
-function EmptyState({ action, className, description, icon, title }: EmptyStateProps) {
+function EmptyState({
+  action,
+  className,
+  description,
+  headingLevel = 3,
+  icon,
+  title,
+}: EmptyStateProps) {
+  const Heading = `h${headingLevel}` as ElementType;
+
   return (
     <section
       className={cn(
@@ -19,7 +29,7 @@ function EmptyState({ action, className, description, icon, title }: EmptyStateP
       )}
     >
       <span className="mb-3 text-primary-light">{icon}</span>
-      <h3 className="font-semibold text-foreground">{title}</h3>
+      <Heading className="font-semibold text-foreground">{title}</Heading>
       <p className="mt-2 max-w-sm text-sm leading-6 text-muted">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </section>

@@ -17,6 +17,7 @@ function NotFoundPage() {
       }
       className="mx-auto min-h-[28rem] max-w-3xl border border-border"
       description="The page you requested does not exist or may have moved."
+      headingLevel={1}
       icon={<FileQuestion className="size-12" />}
       title="Page not found"
     />
