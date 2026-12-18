@@ -17,7 +17,12 @@ function MediaArtwork({ alt, className, imageClassName, src }: MediaArtworkProps
   return (
     <span className={cn('flex overflow-hidden bg-surface-elevated text-primary-light', className)}>
       {hasError ? (
-        <span className="flex size-full items-center justify-center" role="img" aria-label={alt}>
+        <span
+          className="flex size-full items-center justify-center"
+          role="img"
+          aria-label={`${alt}. Artwork unavailable`}
+          title="Artwork unavailable"
+        >
           <Music2 aria-hidden="true" className="size-1/3" />
         </span>
       ) : (

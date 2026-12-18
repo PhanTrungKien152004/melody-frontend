@@ -2,7 +2,12 @@ import { SearchX } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 
 import EmptyState from '@/components/shared/EmptyState';
+import ErrorState from '@/components/shared/ErrorState';
+import MusicContentSkeleton from '@/components/shared/MusicContentSkeleton';
+import Button from '@/components/ui/Button';
 import { mockAlbums, mockArtists, mockSongs } from '@/features/music/data/mockMusic';
+import { useMockQuery } from '@/lib/mock-query';
+import { queryKeys } from '@/lib/query-keys';
 
 import BrowseCategories, { type BrowseCategoryItem } from '../components/BrowseCategories';
 import CategoryFilters from '../components/CategoryFilters';
@@ -57,7 +62,14 @@ function SearchPage() {
   const keyword = searchParams.get('q') ?? '';
   const category = readSearchCategory(searchParams.get('type'));
   const hasKeyword = Boolean(normalizeSearchKeyword(keyword));
-  const results = searchMusic(keyword, mockSongs, mockAlbums, mockArtists);
+  const localResults = searchMusic(keyword, mockSongs, mockAlbums, mockArtists);
+  const searchQuery = useMockQuery({
+    data: localResults,
+    emptyData: { albums: [], artists: [], songs: [] },
+    enabled: hasKeyword,
+    queryKey: queryKeys.search.results({ query: cleanSearchKeyword(keyword), type: category }),
+  });
+  const results = searchQuery.data ?? { albums: [], artists: [], songs: [] };
   const visibleResultCount = getVisibleResultCount(results, category);
   const topResult = getTopSearchResult(results, keyword);
   const visibleBrowseCategories =
@@ -129,10 +141,21 @@ function SearchPage() {
 
       {!hasKeyword ? (
         <BrowseCategories items={visibleBrowseCategories} onSelect={selectBrowseCategory} />
+      ) : searchQuery.isPending ? (
+        <MusicContentSkeleton className="mt-8" compact />
+      ) : searchQuery.isError ? (
+        <ErrorState
+          className="mt-8 min-h-64 border border-border"
+          description="Search results could not be loaded. Please try again."
+          isRetrying={searchQuery.isFetching}
+          onRetry={() => void searchQuery.refetch()}
+          title="Search unavailable"
+        />
       ) : visibleResultCount > 0 ? (
         <SearchResultsView category={category} results={results} topResult={topResult} />
       ) : (
         <EmptyState
+          action={<Button onClick={() => updateKeyword('')}>Search again</Button>}
           className="mt-8 min-h-64 border border-border"
           description={`We couldn't find songs, albums, or artists matching “${cleanSearchKeyword(keyword)}”. Try another keyword or category.`}
           icon={<SearchX className="size-8" />}

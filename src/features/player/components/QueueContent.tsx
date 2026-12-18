@@ -1,5 +1,6 @@
 import { AudioLines, Trash2 } from 'lucide-react';
 
+import EmptyState from '@/components/shared/EmptyState';
 import Button from '@/components/ui/Button';
 import MediaArtwork from '@/components/ui/MediaArtwork';
 
@@ -66,11 +67,12 @@ function QueueContent({ className }: QueueContentProps) {
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-xl border border-dashed border-border px-5 py-10 text-center">
-          <AudioLines className="mx-auto size-8 text-primary-light" />
-          <p className="mt-3 font-semibold">Your queue is empty</p>
-          <p className="mt-1 text-sm text-muted">Use a track menu to add more music.</p>
-        </div>
+        <EmptyState
+          className="mt-6 border border-dashed border-border bg-transparent"
+          description="Add songs to keep listening."
+          icon={<AudioLines className="size-10" />}
+          title="Your queue is empty"
+        />
       )}
     </div>
   );

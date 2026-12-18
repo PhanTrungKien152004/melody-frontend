@@ -1,26 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ListMusic, Pause, Play, SkipForward, Volume2 } from 'lucide-react';
 
 import IconButton from '@/components/ui/IconButton';
 import MediaArtwork from '@/components/ui/MediaArtwork';
 import NowPlayingView from '@/features/player/components/NowPlayingView';
 import PlaybackControls from '@/features/player/components/PlaybackControls';
+import PlaybackErrorNotice from '@/features/player/components/PlaybackErrorNotice';
 import QueuePanel from '@/features/player/components/QueuePanel';
 import { usePlayerStore } from '@/features/player/store/playerStore';
 import { formatDuration } from '@/utils/formatDuration';
+import { useLocation } from 'react-router';
 
 type PlayerView = 'now-playing' | 'queue' | null;
 
 function PlayerPlaceholder() {
   const [activeView, setActiveView] = useState<PlayerView>(null);
+  const { search } = useLocation();
+  const simulatedErrorSearch = useRef<string | undefined>(undefined);
   const currentSong = usePlayerStore((state) => state.currentSong);
   const isPlaying = usePlayerStore((state) => state.isPlaying);
   const progressSeconds = usePlayerStore((state) => state.progressSeconds);
   const volume = usePlayerStore((state) => state.volume);
   const queueLength = usePlayerStore((state) => state.queue.length);
   const playNextTrack = usePlayerStore((state) => state.playNextTrack);
+  const reportPlaybackError = usePlayerStore((state) => state.reportPlaybackError);
   const setVolume = usePlayerStore((state) => state.setVolume);
   const togglePlay = usePlayerStore((state) => state.togglePlay);
+
+  useEffect(() => {
+    const shouldSimulateError = new URLSearchParams(search).get('playerError') === '1';
+    if (shouldSimulateError && simulatedErrorSearch.current !== search) {
+      simulatedErrorSearch.current = search;
+      reportPlaybackError('This track could not be played. Please try again.');
+    }
+  }, [reportPlaybackError, search]);
 
   return (
     <>
@@ -137,6 +150,7 @@ function PlayerPlaceholder() {
         />
       ) : null}
       {activeView === 'queue' ? <QueuePanel onClose={() => setActiveView(null)} /> : null}
+      <PlaybackErrorNotice />
     </>
   );
 }

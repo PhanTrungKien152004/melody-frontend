@@ -8,6 +8,7 @@ interface PlayerState {
   readonly queue: readonly SongSummary[];
   readonly isPlaying: boolean;
   readonly progressSeconds: number;
+  readonly playbackError: string | null;
   readonly volume: number;
   readonly isRepeatEnabled: boolean;
   readonly isShuffleEnabled: boolean;
@@ -18,6 +19,9 @@ interface PlayerState {
   readonly playNextTrack: () => void;
   readonly playSong: (song: SongSummary) => void;
   readonly removeFromQueue: (songId: string) => void;
+  readonly clearPlaybackError: () => void;
+  readonly reportPlaybackError: (message: string) => void;
+  readonly retryPlayback: () => void;
   readonly setProgress: (progressSeconds: number) => void;
   readonly setVolume: (volume: number) => void;
   readonly togglePlay: () => void;
@@ -30,6 +34,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
   queue: mockSongs.slice(1, 6),
   isPlaying: false,
   progressSeconds: 0,
+  playbackError: null,
   isRepeatEnabled: false,
   isShuffleEnabled: true,
   addToQueue: (song) =>
@@ -41,6 +46,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
       return { queue: [...state.queue, song] };
     }),
   clearQueue: () => set({ queue: [] }),
+  clearPlaybackError: () => set({ playbackError: null }),
   moveQueueItem: (sourceIndex, targetIndex) =>
     set((state) => {
       if (
@@ -72,6 +78,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
       return {
         currentSong: nextSong,
         isPlaying: true,
+        playbackError: null,
         progressSeconds: 0,
         queue: remainingQueue,
       };
@@ -80,11 +87,14 @@ export const usePlayerStore = create<PlayerState>((set) => ({
     set((state) => ({
       currentSong: song,
       isPlaying: true,
+      playbackError: null,
       progressSeconds: 0,
       queue: state.queue.filter((item) => item.id !== song.id),
     })),
   removeFromQueue: (songId) =>
     set((state) => ({ queue: state.queue.filter((song) => song.id !== songId) })),
+  reportPlaybackError: (message) => set({ isPlaying: false, playbackError: message }),
+  retryPlayback: () => set({ isPlaying: true, playbackError: null }),
   setProgress: (progressSeconds) =>
     set((state) => ({
       progressSeconds: Math.min(state.currentSong.durationSeconds, Math.max(0, progressSeconds)),

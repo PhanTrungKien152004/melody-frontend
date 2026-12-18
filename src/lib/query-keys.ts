@@ -51,6 +51,10 @@ export type PlaylistViewerScope =
   Readonly<{ type: 'public' }> | Readonly<{ type: 'user'; userId: string }>;
 
 export const queryKeys = {
+  home: {
+    all: ['home'] as const,
+    featured: () => [...queryKeys.home.all, 'featured'] as const,
+  },
   songs: {
     all: ['songs'] as const,
     lists: () => [...queryKeys.songs.all, 'list'] as const,
