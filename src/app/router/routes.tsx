@@ -21,6 +21,7 @@ import {
   RegisterPage,
   ResetPasswordPage,
   SearchPage,
+  SettingsPage,
 } from './lazyPages';
 
 const UiPreviewPage = import.meta.env.DEV
@@ -60,6 +61,7 @@ export const appRoutes: RouteObject[] = [
           { path: routePaths.playlistDetail, element: <PlaylistDetailPage /> },
           { path: routePaths.liked, element: <LikedSongsPage /> },
           { path: routePaths.profile, element: <ProfilePage /> },
+          { path: routePaths.settings, element: <SettingsPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

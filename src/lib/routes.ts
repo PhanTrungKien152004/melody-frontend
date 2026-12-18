@@ -7,6 +7,7 @@ export const routePaths = {
   playlistDetail: '/playlists/:id',
   liked: '/liked',
   profile: '/profile',
+  settings: '/settings',
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',

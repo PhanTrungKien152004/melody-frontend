@@ -12,6 +12,7 @@ export interface UserMenuProps {
 
 const menuItems = [
   { label: 'Profile', to: routePaths.profile },
+  { label: 'Settings', to: routePaths.settings },
   { label: 'Login', to: routePaths.login },
   { label: 'Register', to: routePaths.register },
 ] as const;

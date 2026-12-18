@@ -1,20 +1,30 @@
+import { UserRound } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router';
 
+import { routePaths } from '@/lib/routes';
 import { cn } from '@/utils/cn';
 
 import { isPrimaryNavigationActive, primaryNavigation } from './navigation';
+
+const mobileNavigation = [
+  ...primaryNavigation,
+  { key: 'profile', label: 'Profile', to: routePaths.profile, icon: UserRound },
+] as const;
 
 function MobileBottomNavigation() {
   const { pathname } = useLocation();
 
   return (
     <nav
-      className="grid shrink-0 grid-cols-3 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="grid shrink-0 grid-cols-4 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Mobile navigation"
     >
-      {primaryNavigation.map((item) => {
+      {mobileNavigation.map((item) => {
         const Icon = item.icon;
-        const isActive = isPrimaryNavigationActive(item.key, pathname);
+        const isActive =
+          item.key === 'profile'
+            ? pathname === routePaths.profile || pathname === routePaths.settings
+            : isPrimaryNavigationActive(item.key, pathname);
 
         return (
           <NavLink

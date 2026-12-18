@@ -10,6 +10,7 @@ export const PlaylistDetailPage = lazy(
 );
 export const LikedSongsPage = lazy(() => import('@/features/favorites/pages/LikedSongsPage'));
 export const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'));
+export const SettingsPage = lazy(() => import('@/features/profile/pages/SettingsPage'));
 export const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'));
 export const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage'));
 export const ForgotPasswordPage = lazy(() => import('@/features/auth/pages/ForgotPasswordPage'));
