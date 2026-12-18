@@ -3,6 +3,10 @@ import { create } from 'zustand';
 import { mockSongs } from '@/features/music/data/mockMusic';
 import type { SongSummary } from '@/features/music/types/music.types';
 
+function clampFinite(value: number, minimum: number, maximum: number) {
+  return Number.isFinite(value) ? Math.min(maximum, Math.max(minimum, value)) : minimum;
+}
+
 interface PlayerState {
   readonly currentSong: SongSummary;
   readonly queue: readonly SongSummary[];
@@ -97,9 +101,9 @@ export const usePlayerStore = create<PlayerState>((set) => ({
   retryPlayback: () => set({ isPlaying: true, playbackError: null }),
   setProgress: (progressSeconds) =>
     set((state) => ({
-      progressSeconds: Math.min(state.currentSong.durationSeconds, Math.max(0, progressSeconds)),
+      progressSeconds: clampFinite(progressSeconds, 0, state.currentSong.durationSeconds),
     })),
-  setVolume: (volume) => set({ volume: Math.min(1, Math.max(0, volume)) }),
+  setVolume: (volume) => set({ volume: clampFinite(volume, 0, 1) }),
   togglePlay: () => set((state) => ({ isPlaying: !state.isPlaying })),
   toggleRepeat: () => set((state) => ({ isRepeatEnabled: !state.isRepeatEnabled })),
   toggleShuffle: () => set((state) => ({ isShuffleEnabled: !state.isShuffleEnabled })),

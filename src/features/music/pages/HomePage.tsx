@@ -7,7 +7,7 @@ import MusicContentSkeleton from '@/components/shared/MusicContentSkeleton';
 import Button from '@/components/ui/Button';
 import { mockSongs } from '@/features/music/data/mockMusic';
 import { mockPlaylists } from '@/features/playlists/data/mockPlaylists';
-import { mockUserProfile } from '@/features/profile/data/mockProfile';
+import { useProfileStore } from '@/features/profile/store/profileStore';
 import { routePaths } from '@/lib/routes';
 import { queryKeys } from '@/lib/query-keys';
 import { useMockQuery } from '@/lib/mock-query';
@@ -18,6 +18,7 @@ import HeroBanner from '../components/home/HeroBanner';
 
 function HomePage() {
   const navigate = useNavigate();
+  const displayName = useProfileStore((state) => state.profile.displayName);
   const homeQuery = useMockQuery({
     data: {
       playlists: mockPlaylists.slice(0, 6),
@@ -26,7 +27,7 @@ function HomePage() {
     emptyData: { playlists: [], songs: [] },
     queryKey: queryKeys.home.featured(),
   });
-  const greetingName = mockUserProfile.displayName.split(' ')[0] || 'friend';
+  const greetingName = displayName.split(' ')[0] || 'friend';
 
   if (homeQuery.isPending) return <MusicContentSkeleton />;
 

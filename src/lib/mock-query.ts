@@ -16,8 +16,25 @@ function readMockQueryState(value: string | null): MockQueryState {
   return 'success';
 }
 
-function wait(milliseconds: number) {
-  return new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));
+function wait(milliseconds: number, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    if (signal.aborted) {
+      reject(signal.reason ?? new DOMException('The mock query was aborted.', 'AbortError'));
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      signal.removeEventListener('abort', handleAbort);
+      resolve();
+    }, milliseconds);
+
+    function handleAbort() {
+      window.clearTimeout(timeoutId);
+      reject(signal.reason ?? new DOMException('The mock query was aborted.', 'AbortError'));
+    }
+
+    signal.addEventListener('abort', handleAbort, { once: true });
+  });
 }
 
 export function useMockQuery<T>({
@@ -28,16 +45,22 @@ export function useMockQuery<T>({
 }: MockQueryOptions<T>) {
   const [searchParams] = useSearchParams();
   const mockState = readMockQueryState(searchParams.get('mockState'));
-  const errorAttempts = useRef(0);
+  const errorAttempt = useRef<
+    { readonly queryHash: string; readonly hasFailed: boolean } | undefined
+  >(undefined);
 
   return useQuery({
     enabled: enabled && mockState !== 'loading',
     queryKey: [...queryKey, { mockState }],
-    queryFn: async () => {
-      await wait(350);
+    queryFn: async ({ queryKey: activeQueryKey, signal }) => {
+      await wait(350, signal);
 
-      if (mockState === 'error' && errorAttempts.current === 0) {
-        errorAttempts.current += 1;
+      const queryHash = JSON.stringify(activeQueryKey);
+      const hasFailedForActiveQuery =
+        errorAttempt.current?.queryHash === queryHash && errorAttempt.current.hasFailed;
+
+      if (mockState === 'error' && !hasFailedForActiveQuery) {
+        errorAttempt.current = { hasFailed: true, queryHash };
         throw new Error('Mock music data could not be loaded.');
       }
 
