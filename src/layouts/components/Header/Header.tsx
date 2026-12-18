@@ -1,5 +1,5 @@
 import { Bell } from 'lucide-react';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 
 import AppLogo from '@/components/shared/AppLogo';
 import Avatar from '@/components/ui/Avatar';
@@ -16,9 +16,6 @@ export interface HeaderProps {
 }
 
 function Header({ user }: HeaderProps) {
-  const location = useLocation();
-  const searchKey = `${location.pathname}${location.search}`;
-
   return (
     <>
       <header className="flex h-[var(--layout-header-height)] shrink-0 items-center justify-between border-b border-border bg-background/95 px-4 md:hidden">
@@ -46,7 +43,7 @@ function Header({ user }: HeaderProps) {
       <header className="hidden h-[var(--layout-header-height)] shrink-0 items-center gap-3 border-b border-border bg-background/95 px-4 md:flex lg:px-6">
         <HistoryNavigation />
         <div className="mx-auto max-w-3xl min-w-0 flex-1">
-          <GlobalSearch key={searchKey} />
+          <GlobalSearch />
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <IconButton
