@@ -11,6 +11,7 @@ import { routePaths } from '@/lib/routes';
 import {
   AlbumDetailPage,
   ArtistDetailPage,
+  ForgotPasswordPage,
   HomePage,
   LibraryPage,
   LikedSongsPage,
@@ -18,6 +19,7 @@ import {
   PlaylistDetailPage,
   ProfilePage,
   RegisterPage,
+  ResetPasswordPage,
   SearchPage,
 } from './lazyPages';
 
@@ -72,6 +74,8 @@ export const appRoutes: RouteObject[] = [
         children: [
           { path: routePaths.login, element: <LoginPage /> },
           { path: routePaths.register, element: <RegisterPage /> },
+          { path: routePaths.forgotPassword, element: <ForgotPasswordPage /> },
+          { path: routePaths.resetPassword, element: <ResetPasswordPage /> },
         ],
       },
     ],

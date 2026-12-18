@@ -12,3 +12,5 @@ export const LikedSongsPage = lazy(() => import('@/features/favorites/pages/Like
 export const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'));
 export const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'));
 export const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage'));
+export const ForgotPasswordPage = lazy(() => import('@/features/auth/pages/ForgotPasswordPage'));
+export const ResetPasswordPage = lazy(() => import('@/features/auth/pages/ResetPasswordPage'));
